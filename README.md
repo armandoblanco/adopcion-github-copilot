@@ -62,54 +62,29 @@ Framework de métricas en tres niveles que evoluciona según la madurez de adopc
 
 ---
 
-### Diagrama: Roles y responsabilidades por fase
+### Roles y responsabilidades por fase
 
-No todas las fases involucran a las mismas personas. Este diagrama muestra quién lidera, quién participa y quién consume resultados en cada momento.
+No todas las fases involucran a las mismas personas con la misma intensidad. Esta matriz RACI muestra quién lidera (**R**), quién aprueba (**A**), quién es consultado (**C**) y quién es informado (**I**) en cada fase.
+
+| Rol | Preparar | Pilotear | Habilitar | Escalar | Optimizar |
+|-----|----------|----------|-----------|---------|-----------|
+| **Sponsor ejecutivo** (VP/C-level) | **A** — Aprueba presupuesto y visión | **I** — Recibe reportes de progreso | **I** — Informado de avances | **A** — Reporta a liderazgo senior | **R** — Conecta con KPIs de negocio |
+| **Program manager** (Rollout owner) | **R** — Define plan y métricas | **R** — Monitorea activación y feedback | **R** — Itera enablement según datos | **R** — Reasigna licencias, compara equipos | **R** — Análisis granular vía API |
+| **Champions** (Devs multiplicadores) | **C** — Consultados sobre viabilidad | **R** — Prueban y documentan blockers | **R** — Lideran workshops y demos | **R** — Multiplican a nuevos equipos | **C** — Feedback sobre features avanzados |
+| **Developers** (Usuarios finales) | **I** — Informados del plan | **R** — Early adopters voluntarios | **R** — Entrenan prompt eng. y agent mode | **R** — Adopción en flujos diarios | **R** — Agent mode, extensions, Spaces |
+| **Security / Compliance** | **R** — Políticas de código AI | **C** — Revisan hallazgos del piloto | **I** — Informados de avances | **C** — Validan expansión | **C** — Revisan nuevas capacidades |
+
+El siguiente diagrama muestra cómo el **liderazgo del proceso** se transfiere entre roles a medida que avanza la adopción. Al inicio es un esfuerzo top-down; al final, los developers son los protagonistas.
 
 ```mermaid
-flowchart TB
-    subgraph "👤 Roles clave"
-        SE["Sponsor ejecutivo\nVP / C-level"]
-        PM["Program manager\nRollout owner"]
-        CH["Champions\nDevs multiplicadores"]
-        DV["Developers\nUsuarios finales"]
-        SA["Security / Compliance\nGobernanza"]
-    end
+flowchart LR
+    A["🔧 Preparar\nSponsor + PM\n+ Security"] 
+    B["🧪 Pilotear\nPM + Champions"]
+    C["📚 Habilitar\nChampions + PM"]
+    D["📈 Escalar\nChampions +\nDevelopers"]
+    E["🎯 Optimizar\nDevelopers +\nSponsor"]
 
-    subgraph "Preparar"
-        direction TB
-        p1["SE: Aprueba presupuesto y comunica visión"]
-        p2["PM: Define plan de rollout y métricas"]
-        p3["SA: Establece políticas de código AI"]
-    end
-
-    subgraph "Pilotear"
-        direction TB
-        pi1["CH: Prueban y documentan blockers"]
-        pi2["PM: Monitorea activación y feedback"]
-        pi3["DV: Early adopters voluntarios"]
-    end
-
-    subgraph "Habilitar"
-        direction TB
-        h1["CH: Lideran workshops y lunch-and-learns"]
-        h2["PM: Itera enablement según datos"]
-        h3["DV: Entrenan en prompt eng. y agent mode"]
-    end
-
-    subgraph "Escalar"
-        direction TB
-        e1["SE: Reporta progreso a liderazgo"]
-        e2["CH: Multiplican a nuevos equipos"]
-        e3["PM: Reasigna licencias inactivas"]
-    end
-
-    subgraph "Optimizar"
-        direction TB
-        o1["SE: Conecta con KPIs de negocio"]
-        o2["PM: Análisis granular vía API"]
-        o3["DV: Adoptan agent mode y extensiones"]
-    end
+    A -->|"Liderazgo\ntop-down"| B -->|"Champions\ntoman el frente"| C -->|"Multiplicación\npeer-to-peer"| D -->|"Adopción\nautónoma"| E
 ```
 
 > **Punto clave:** El champion no es un rol formal. Es un developer con credibilidad técnica que voluntariamente adopta primero y luego enseña a otros. Las organizaciones con programas de champions ven hasta 38% más adopción.
